@@ -7,7 +7,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build --no-cache -t vite-app .'
+                bat 'docker build -t vite-app .'
             }
         }
 
