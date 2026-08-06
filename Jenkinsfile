@@ -7,8 +7,11 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t vite-app .'
-            }
+        withCredentials([usernamePassword(credentialsId: 'docker-hub-credentials', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+            bat 'echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin'
+            bat 'docker build -t vite-app .'
+        }
+    }
         }
 
         stage('Deploy Container') {
