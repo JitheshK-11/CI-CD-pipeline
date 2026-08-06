@@ -20,7 +20,7 @@ function App() {
           letterSpacing: "1.2px"
         }}
       >
-        Welcome To Ethnotech and Happy Coding!
+        Welcome To Mangalore!
       </h1> 
     </div>
   );
